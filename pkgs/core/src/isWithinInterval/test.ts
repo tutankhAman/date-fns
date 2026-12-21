@@ -121,3 +121,7 @@ describe("isWithinInterval", () => {
     });
   });
 });
+
+it("Excludes a timestamp one millisecond after the interval ends", () => {
+  expect(isWithinInterval(2001, { start: 1000, end: 2000 })).toBe(false);
+});
